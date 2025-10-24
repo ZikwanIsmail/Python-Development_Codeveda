@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+{% block title %}Login - Blogify{% endblock %}
+{% block content %}
+<div class="container">
+    <header>Login</header>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <a href="#">Forgot password?</a>
+        <button type="submit">Login</button>
+    </form>
+    <p class="text-center mt-3">Don't have an account? <a href="{% url 'register' %}">Signup</a></p>
+</div>
+{% endblock %}
